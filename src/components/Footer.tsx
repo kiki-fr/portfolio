@@ -12,20 +12,20 @@ export function Footer() {
         <div>
           <p className="mono footer__k">{t.footer.index}</p>
           <ul>
-            {nav.map((n) => (
+            {nav.map((n, i) => (
               <li key={n.id}>
-                <a href={`#${n.id}`}>{t.nav[n.key]}</a>
+                <a href={`#${n.id}`}>
+                  <span className="footer__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  {t.nav[n.key]}
+                </a>
               </li>
             ))}
-            <li>
-              <a href="#contact">{t.nav.contact}</a>
-            </li>
           </ul>
         </div>
         <div>
-          <p className="mono footer__k">{t.footer.practice}</p>
+          <p className="mono footer__k">{t.footer.expertise}</p>
           <ul>
-            {t.footer.practiceItems.map((p) => (
+            {t.common.expertise.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
@@ -41,11 +41,10 @@ export function Footer() {
             {socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noreferrer">
-                  {s.label}
+                  {s.label} <span aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
-            {!site.email && socials.length === 0 && <li className="footer__muted">{t.footer.soon}</li>}
           </ul>
         </div>
         <div className="footer__top">
@@ -63,7 +62,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>
-        <span>{t.common.positioning}</span>
+        <span>{t.common.role}</span>
         <span>{t.common.location}</span>
       </div>
     </footer>

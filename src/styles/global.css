@@ -348,6 +348,35 @@ section[id] {
   97% { opacity: 1; transform: translate(0.02em, 0); clip-path: inset(70% 0 2% 0); }
 }
 
+/* Controlled glitch: still by default, one short burst on hover (glitch--hover)
+   or whenever the class glitch--burst is added (e.g. a chapter becoming active). */
+.glitch--hover::before,
+.glitch--hover::after {
+  animation: none;
+}
+a:hover .glitch--hover::before,
+.glitch--burst::before {
+  animation: glitch-burst-a 0.75s steps(1) 1;
+}
+a:hover .glitch--hover::after,
+.glitch--burst::after {
+  animation: glitch-burst-b 0.75s steps(1) 1;
+}
+@keyframes glitch-burst-a {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  10% { opacity: 1; transform: translate(-0.04em, 0.01em); clip-path: inset(12% 0 58% 0); }
+  30% { opacity: 1; transform: translate(0.03em, -0.02em); clip-path: inset(62% 0 8% 0); }
+  50% { opacity: 1; transform: translate(-0.02em, 0); clip-path: inset(36% 0 40% 0); }
+  70% { opacity: 0; }
+}
+@keyframes glitch-burst-b {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  20% { opacity: 1; transform: translate(0.05em, -0.01em); clip-path: inset(48% 0 24% 0); }
+  40% { opacity: 1; transform: translate(-0.03em, 0.02em); clip-path: inset(4% 0 76% 0); }
+  60% { opacity: 1; transform: translate(0.02em, 0); clip-path: inset(70% 0 2% 0); }
+  80% { opacity: 0; }
+}
+
 /* ── Reduced motion ──────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {

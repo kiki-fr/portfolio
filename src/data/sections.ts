@@ -1,27 +1,22 @@
 /**
- * Page architecture, in order. `nav` = which top-menu item is active
- * while this section is on screen. Names come from i18n `sections`.
+ * Page architecture, in order. `nav` = which top-menu item is active while
+ * this section is on screen; `num` = the folio number shown in the margins.
+ * Names come from i18n `sections`.
  *
- * ENTRY (portal) → LOBBY (index) → CORE (the studio) → EVIDENCE (work)
- * → EXPLORATION (lab) → INTELLECT (journal) → PERSON (about) → CONVERSION (contact)
+ * ENTRY (portal) → COVER (index) → POINT OF VIEW (intro)
+ * → 01 WORK → 02 CAREER → 03 CONTACT
  */
 export const sections = [
-  { id: 'index', nav: 'index' },
-  { id: 'intro', nav: 'index' },
-  { id: 'pillars', nav: 'pillars' },
-  { id: 'intelligence', nav: 'pillars' },
-  { id: 'direction', nav: 'pillars' },
-  { id: 'studio', nav: 'pillars' },
-  { id: 'services', nav: 'pillars' },
-  { id: 'method', nav: 'pillars' },
-  { id: 'work', nav: 'work' },
-  { id: 'lab', nav: 'lab' },
-  { id: 'journal', nav: 'journal' },
-  { id: 'about', nav: 'about' },
-  { id: 'contact', nav: 'contact' },
+  { id: 'index', nav: '', num: '00' },
+  { id: 'intro', nav: '', num: '00' },
+  { id: 'work', nav: 'work', num: '01' },
+  { id: 'career', nav: 'career', num: '02' },
+  { id: 'contact', nav: 'contact', num: '03' },
 ] as const
 
 export type SectionId = (typeof sections)[number]['id']
 export const sectionIds = sections.map((s) => s.id)
 export const sectionToNav: Record<string, string> = Object.fromEntries(sections.map((s) => [s.id, s.nav]))
-export const sectionNumber = (id: SectionId) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0')
+export const sectionNumber = (id: SectionId) => sections.find((s) => s.id === id)?.num ?? '00'
+/** Number of destinations (the last folio number). */
+export const destinations = sections[sections.length - 1].num

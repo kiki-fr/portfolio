@@ -2,417 +2,277 @@
  * ENGLISH — the source dictionary.
  * Every visible text on the site lives here. Other languages (es, nl, de, fr)
  * have exactly the same shape. To edit copy, edit it here and in each language.
+ *
+ * Facts rule: periods, roles, highlights and press come from Karen's documented
+ * experience. Don't add metrics, clients or outcomes that aren't verified.
  */
+
+/** Text for one brand / project (see src/data/projects.ts). */
+interface ProjectText {
+  /** Optional line under the name, e.g. the full name of an institution. */
+  subtitle?: string
+  category: string
+  role: string
+  /** One line for the WORK grid. */
+  short: string
+  /** Two or three sentences for the CAREER chapter and the project view. */
+  intro: string
+  /** What I built / was responsible for. */
+  built: string[]
+  /** Verified achievements only. Empty when there is nothing documented. */
+  highlights: string[]
+  /** Why this chapter matters, in one line. */
+  takeaway: string
+}
+
 export const en = {
   meta: {
-    title: 'Karen Iredy — Creative Direction for Brands',
+    title: 'Karen Iredy — Brand & Creative Project Lead',
     description:
-      'Karen Iredy is a creative director and brand strategist working at the intersection of brand intelligence, creative direction and AI-assisted visual creation.',
+      'Karen Iredy builds, develops and directs brands — for companies, products and people. Brand building, creative direction, brand development and personal branding, from first idea to execution.',
   },
 
   common: {
-    positioning: 'Creative Direction for Brands',
+    role: 'Brand & Creative Project Lead',
+    expertise: ['Brand Building', 'Creative Direction', 'Brand Development', 'Personal Branding'],
     location: 'Based in Europe · Working internationally',
-    roles: ['Creative Director', 'Brand Strategist', 'Fashion Designer', 'AI Creative'],
-    issue: 'Vol. 01',
-    enquire: 'Enquire',
-    interestedIn: 'Interested in:',
+    issue: 'Vol. 02',
+    present: 'Present',
+    current: 'Current',
   },
 
   nav: {
-    index: 'Index',
-    studio: 'Studio',
     work: 'Work',
-    lab: 'Lab',
-    journal: 'Journal',
-    about: 'About',
+    career: 'Career',
     contact: 'Contact',
     menu: 'Menu',
     close: 'Close',
     skip: 'Skip to content',
     language: 'Language',
     backToTop: 'back to top',
+    primary: 'Primary',
   },
 
   /** Names shown in the margin rail and section folios. */
   sections: {
     index: 'Cover',
     intro: 'Point of view',
-    pillars: 'Think / Direct / Create',
-    intelligence: 'Intelligence',
-    direction: 'Creative direction',
-    studio: 'AI creative studio',
-    services: 'Services',
-    method: 'Method',
     work: 'Selected work',
-    lab: 'Creative lab',
-    journal: 'Journal',
-    about: 'About',
+    career: 'Career',
     contact: 'Contact',
   },
 
-  cursor: { talk: "Let's talk", begin: 'Begin', open: 'Open', study: 'Study', drag: 'Drag', send: 'Send' },
+  cursor: { open: 'Open', talk: "Let's talk", jump: 'Go' },
 
   hero: {
-    srTitle: 'I make ideas impossible to ignore.',
-    l1: 'I make',
-    l2: 'ideas',
-    l3: 'IMPOSSIBLE',
+    srTitle: 'I build brands, from idea to reality.',
+    l1: 'I build',
+    l2: 'brands,',
+    /** l3 is the glitching giant line; the second part is drawn hollow — the idea before it exists. */
+    l3: 'from',
+    l3hollow: 'idea',
     l4serif: 'to',
-    l4: 'ignore.',
+    l4: 'reality.',
     fig: 'Fig. 01 — Liquid silver, study',
-    tag: ['Creative direction', 'for brands — Nº 001'],
-    statement: ['( Strategic thinking', 'Unexpected creative direction', 'Brands that leave a mark )'],
-    cta: 'Start a project',
-    link: 'See how I think',
+    tag: ['Brands built since 2015', 'Idea → market — Nº 001'],
+    ctaWork: 'See the work',
+    ctaCareer: 'Explore the career',
     index: 'Index ↓',
   },
 
   intro: {
-    marquee: ['Creative direction for brands', 'Brand intelligence', 'Visual experimentation', 'AI as an instrument, not the idea'],
-    titleA: 'Some brands need more than a logo.',
-    titleB: 'They need a point of view.',
+    marquee: ['Brand building', 'Creative direction', 'Brand development', 'Personal branding'],
+    titleA: 'Since 2015,',
+    titleB: 'brands taken from idea to market.',
     /** Statement split in segments; `note` adds a footnote marker after the segment. */
     statement: [
-      { text: 'I work at the intersection of' },
-      { text: 'strategy,', note: 1 },
-      { text: 'creative' },
-      { text: 'direction', note: 2 },
-      { text: 'and visual' },
-      { text: 'experimentation', note: 3 },
-      { text: '— to transform ideas into distinctive brand worlds.' },
+      { text: 'I build, develop and direct' },
+      { text: 'brands', note: 1 },
+      { text: '— for companies,' },
+      { text: 'products', note: 2 },
+      { text: 'and' },
+      { text: 'people', note: 3 },
+      { text: '— from the first idea to the day they go out into the world.' },
     ],
     footnotes: [
-      { k: 'Strategy', v: 'Ten years of brands and products, taken from first idea to market.' },
-      { k: 'Direction', v: 'Fashion, accessories, handbags, jewellery and premium consumer goods.' },
-      { k: 'Experimentation', v: 'Aesthetics without a reason don’t last. Experiments without taste don’t either.' },
-    ],
-  },
-
-  pillars: {
-    head: 'Three verbs · one practice',
-    formula: ['Brand intelligence', 'Creative direction', 'AI-assisted creation'],
-    items: [
-      {
-        verb: 'Think',
-        line: 'Understand the business. Find the DNA. Name the territory nobody else has claimed.',
-        items: ['Brand intelligence', 'Strategy', 'Positioning', 'Brand DNA'],
-        cta: 'Enter Intelligence',
-      },
-      {
-        verb: 'Direct',
-        line: 'Build the vision. Set the visual and narrative direction. Make the decisions that keep everything coherent.',
-        items: ['Creative concepts', 'Visual direction', 'Campaigns', 'Storytelling'],
-        cta: 'Enter Direction',
-      },
-      {
-        verb: 'Create',
-        line: 'Turn strategy into things people can see, hold and remember — faster, stranger and more precisely than before.',
-        items: ['AI-assisted visuals', 'Creative experiments', 'Digital imagery', 'Prototypes'],
-        cta: 'Enter the Studio',
-      },
-    ],
-    directFig: 'Fig. 02 — Direction is a cut, not a filter',
-    archTag: ['Studio output', 'AI-assisted · art-directed'],
-  },
-
-  intelligence: {
-    aside: 'Brand strategy',
-    titleA: 'Before the image,',
-    titleB: 'there is',
-    titleBSerif: 'the idea.',
-    lede: 'Every strong image starts long before the camera, the prompt or the moodboard. It starts with understanding: what the business is, what it wants to become, and the space it could own that nobody else is standing in.',
-    ledeSmall: 'This is the quiet, rigorous part of the work — and the part that makes everything after it sharper.',
-    labels: { what: 'What it is', problem: 'The problem it solves', receive: 'You receive' },
-    services: [
-      {
-        title: 'Brand DNA',
-        short: 'Essence, ambition, personality, territory.',
-        what: 'A deep excavation of what your brand is — and what it is quietly trying to become.',
-        problem:
-          'The brand works, but nobody can say exactly why. Decisions are made by taste or habit, and the identity drifts with every new hire, agency or season.',
-        receive: ['Brand essence and core idea', 'Personality and behaviour principles', 'Conceptual territory map', 'A DNA document your team will actually use'],
-      },
-      {
-        title: 'Brand Strategy',
-        short: 'Positioning, difference, audience, direction.',
-        what: 'The strategic foundation: where you stand, who you are for, why you are different and where you are going next.',
-        problem: 'You are competing on product details or on price, because the brand has not yet claimed a position worth defending.',
-        receive: ['Positioning and differentiation', 'Audience and desire mapping', 'Competitive landscape reading', 'Strategic direction and priorities'],
-      },
-      {
-        title: 'Brand Audit',
-        short: 'Inconsistencies, blind spots, potential.',
-        what: 'An honest, outside reading of the brand as it exists today — across product, image, language and experience.',
-        problem:
-          'Something feels off. Growth has slowed, or the image no longer matches the ambition — and the cause is hard to see from the inside.',
-        receive: ['Coherence review across touchpoints', 'Inconsistencies and weak signals', 'Opportunities ranked by impact', 'A clear-eyed audit report'],
-      },
-      {
-        title: 'Brand Story',
-        short: 'Narrative, language, meaning.',
-        what: 'The narrative architecture: the meaning, language and ideas that make a brand worth talking about.',
-        problem: 'The product is good but the story is generic — and generic stories are forgotten the moment the tab closes.',
-        receive: ['Core narrative and manifesto', 'Language and tone principles', 'Story pillars for product and campaigns', 'Messaging direction for launches'],
-      },
-      {
-        title: 'Creative Roadmap',
-        short: 'From thinking to concrete action.',
-        what: 'Strategy translated into what to create, in what order, and why.',
-        problem: 'There is a strategy deck somewhere. Nobody knows what to do with it on Monday morning.',
-        receive: ['Prioritised creative actions', 'Launch and campaign sequencing', 'Creative briefs, ready to brief', 'Direction for your team or partners'],
-      },
-    ],
-    ctaLine: 'Let’s find your brand’s',
-    ctaLineSerif: 'next chapter.',
-    cta: 'Start with strategy',
-  },
-
-  direction: {
-    aside: 'The bridge',
-    titleA: 'Turn',
-    titleASerif: 'the',
-    titleAEnd: 'idea',
-    titleBSerif: 'into a',
-    titleB: 'world.',
-    figA: 'Fig. 03 — Editorial crop',
-    figB: 'Fig. 04 — Reflection, broken on purpose',
-    manifesto: {
-      a: 'Creative direction is the bridge between what a brand',
-      em1: 'means',
-      b: 'and what people actually',
-      em2: 'see',
-      c: '. One idea, held with precision, so that every image, product and sentence belongs to the same world.',
-    },
-    flow: 'Strategy → Direction → Expression',
-    coreSerif: 'One idea,',
-    coreMono: 'coherent across —',
-    coherence: ['Images', 'Products', 'Campaigns', 'Visual identity', 'Content', 'Experiences', 'Communication'],
-    servicesLabel: 'What I direct',
-    services: [
-      'Creative concept development',
-      'Brand visual direction',
-      'Campaign direction',
-      'Product storytelling',
-      'Launch concepts',
-      'Editorial direction',
-      'Visual identity direction',
-      'Creative experiences',
-      'Art direction',
-      'Creative narratives',
-      'Product & brand presentation',
-    ],
-    cta: 'Direct something with me',
-  },
-
-  studio: {
-    aside: 'Visual production',
-    title: ['Imagination,', 'without the', 'old limits.'],
-    lede: 'A creative studio using emerging tools to expand what can be imagined — and produced. Campaign visuals, product imagery and whole visual worlds, art-directed with the same rigour as a photoshoot.',
-    note: 'AI is an instrument here, never the point. The point is still the idea, the taste and the decisions.',
-    cardA: 'Technology is not the idea.',
-    cardB: 'Technology expands the idea.',
-    bgWord: 'Studio',
-    captions: ['Liquid garment — study', 'Surface / foil', 'Reflection error', 'Optic', 'Object without function', 'Mosaic memory', 'Nocturne'],
-    stripLabel: 'Studio gallery, scroll horizontally',
-    servicesLabel: 'Studio services',
-    services: [
-      'AI-assisted campaign visuals',
-      'Creative image production',
-      'Experimental product imagery',
-      'Concept visualisation',
-      'Creative prototypes',
-      'AI-assisted video',
-      'Visual storytelling',
-      'Digital editorial imagery',
-      'Creative exploration',
-      'Visual world-building',
-    ],
-    cta: 'Commission a visual project',
-  },
-
-  offers: {
-    aside: 'Ways to work together',
-    titleA: 'Ways in.',
-    titleB: 'Pick a door.',
-    note: 'Seven entry points, from one focused session to an ongoing creative partnership. Every project is scoped to the brand. No price lists — tell me where you are and we’ll find the right shape.',
-    items: [
-      { name: 'Brand Clarity Session', for: 'Founders and teams at a crossroads', line: 'A focused working session to untangle the brand question you keep circling. You leave with direction, not homework.' },
-      { name: 'Brand Audit', for: 'Brands that have outgrown their image', line: 'A strategic assessment of where the brand stands today, what is holding it back and where its potential is hiding.' },
-      { name: 'Brand Strategy', for: 'Brands that need a foundation, not a facelift', line: 'DNA, positioning, story and direction — a complete strategic base every creative decision can stand on.' },
-      { name: 'Creative Concept', for: 'A launch, a product, a campaign', line: 'One strong idea and the creative territory around it — ready to be produced, presented or pitched.' },
-      { name: 'Creative Direction', for: 'Campaigns, collections, brand expression', line: 'A single creative vision held from first reference to final image, across every team and touchpoint.' },
-      { name: 'AI Visual Project', for: 'Imagery that would be impossible — or impossibly expensive — to shoot', line: 'An art-directed visual project using AI-assisted production. Directed like a shoot, not generated like a stock library.' },
-      { name: 'Creative Partnership', for: 'Brands that want a creative director in the room', line: 'Ongoing strategic and creative direction — part thinking partner, part keeper of the vision.' },
-    ],
-  },
-
-  method: {
-    aside: 'Five movements',
-    titleA: 'How an idea',
-    titleSerif: 'becomes',
-    titleB: 'a world.',
-    steps: [
-      { title: 'Discover', line: 'Understand the business, the ambition, the audience and the context.', detail: 'Conversations, immersion, product and market reading. Asking the questions that usually go unasked.' },
-      { title: 'Define', line: 'Identify the strategic direction, the position and the creative opportunity.', detail: 'Choices, not options. A clear point of view on where the brand should stand — and what it should refuse.' },
-      { title: 'Imagine', line: 'Develop the concept, the creative territory and the visual language.', detail: 'Mood, references, words, early images. This is where the brand starts to have a world.' },
-      { title: 'Direct', line: 'Make the creative decisions and establish coherence.', detail: 'Every image, product and sentence pointing the same way. Direction is mostly saying no, precisely.' },
-      { title: 'Create', line: 'Bring it to life through visuals, prototypes, campaigns and assets.', detail: 'Produced with photographers, makers, teams — and new tools when they genuinely expand the idea.' },
+      { k: 'Brands', v: 'Concept, positioning, identity, narrative and commercial development. The whole brand, not only how it looks.' },
+      { k: 'Products', v: 'Handbags, fine jewellery, journals and workbooks, a gourmet spread — designed, sourced, produced and sold.' },
+      { k: 'People', v: 'Personal branding: brand building applied to one person, so that identity, expertise and ambition read as one.' },
     ],
   },
 
   work: {
-    entries: 'entries',
     titleA: 'Selected',
     titleB: 'work',
-    note: 'Case studies read like editorials, not catalogues. Real client projects and self-initiated concepts are always labelled as such.',
-    filterLabel: 'Filter projects by category',
-    all: 'All',
-    categories: {
-      strategy: 'Brand Strategy',
-      direction: 'Creative Direction',
-      product: 'Product',
-      campaign: 'Campaign',
-      ai: 'AI Experiment',
-      story: 'Visual Storytelling',
-    },
-    status: { client: 'Client project', concept: 'Concept · self-initiated', placeholder: 'Placeholder · to be replaced' },
-    /** Text for each project, keyed by slug (see src/data/projects.ts). */
-    projects: {
-      'silver-hour': { title: 'Silver Hour', description: 'Slot for a brand strategy case: the question, the position you found, and why it matters.' },
-      'the-quiet-signal': { title: 'The Quiet Signal', description: 'Slot for a creative direction case: one vision held across images, product and words.' },
-      'object-no-7': { title: 'Object Nº 7', description: 'Slot for a product case — handbag, accessory or jewellery — from concept to market.' },
-      'mirror-protocol': { title: 'Mirror Protocol', description: 'Slot for a campaign: the concept, the visual world and how it was rolled out.' },
-      'liquid-archive': { title: 'Liquid Archive', description: 'Slot for an AI-assisted experiment — clearly labelled as a concept, not a client commission.' },
-      'soft-machine': { title: 'Soft Machine', description: 'Slot for a visual story: an editorial sequence, a lookbook or a narrative series.' },
-    } as Record<string, { title: string; description: string; context?: string; challenge?: string; solution?: string; result?: string }>,
-    guide: {
-      context: 'Context — who the brand is, the moment it was in, and the ambition behind the project.',
-      challenge: 'Challenge — the real problem or tension. What made this hard or interesting?',
-      solution: 'Solution — the idea, the direction and the key decisions. Why this, and not something else?',
-    },
+    note: 'Five brands I founded, co-created or directed — each one taken from an idea to something real.',
+    count: 'brands',
+    open: 'Open the project',
     drawer: {
-      context: 'Context',
-      challenge: 'Creative challenge',
-      solution: 'Creative solution',
-      result: 'Result',
-      noResult: 'Results will be added only when they are real and verified.',
-      foot: 'Have something in a similar territory?',
-      cta: 'Tell me about it',
+      role: 'Role',
+      period: 'Period',
+      built: 'What I built',
+      highlights: 'Highlights',
+      chapter: 'Read the chapter in Career',
+      next: 'Next project',
+      foot: 'Building something in a similar territory?',
+      cta: 'Get in touch',
       close: 'Close project',
     },
   },
 
-  lab: {
-    aside: 'Evolving archive',
-    titleA: 'Creative',
-    titleB: 'lab',
-    stamp: 'Open archive · always unfinished',
-    note: 'Experiments, impossible objects, type under stress, material studies, AI explorations. Ideas that don’t need a client yet.',
-    drag: 'Drag things around — it’s a work table.',
-    kinds: ['AI experiments', 'Visual explorations', 'Creative research', 'Digital objects', 'Typography', 'Material studies', 'Surreal concepts', 'Prototypes', 'Future ideas'],
-    items: [
-      { title: 'Chrome Flora', kind: 'Material study' },
-      { title: 'Iridescent Skin', kind: 'AI experiment' },
-      { title: 'Type Under Pressure', kind: 'Typography' },
-      { title: 'Reflection Error', kind: 'Surreal concept' },
-      { title: 'Optic Nº 2', kind: 'Visual exploration' },
-      { title: 'Future Relic', kind: 'Digital object' },
-      { title: 'Soft Architecture', kind: 'Future idea' },
-      { title: 'Glass Garment', kind: 'Prototype' },
-    ],
-    scribble: 'what if…?',
-  },
-
-  journal: {
-    aside: 'Notes & essays',
-    titleA: 'Journal',
-    titleB: 'thinking out loud',
-    note: 'Writing on brands, culture, taste and the new tools. Published slowly, when there is something worth saying.',
-    status: 'In writing',
-    minutes: 'min read',
-    entries: [
-      { tag: 'Brand', title: 'A product is never just a product', excerpt: 'On perception, story and why the objects we love carry far more than their function.', mins: '6' },
-      { tag: 'Taste', title: 'Taste is a strategy', excerpt: 'Why aesthetic judgement is not decoration, but one of the most important business decisions a brand makes.', mins: '5' },
-      { tag: 'Technology', title: 'The tool is not the idea', excerpt: 'Notes on AI, craft and authorship — and on what still has to come from a person.', mins: '7' },
-      { tag: 'Founders', title: 'The brand you haven’t named yet', excerpt: 'What happens in the first conversations with a founder, before there is a logo, a deck or a name.', mins: '4' },
-    ],
-  },
-
-  about: {
-    leadA: 'I have always been interested in the space between what something',
-    leadIs: 'is',
-    leadB: 'and what it could',
-    leadBecome: 'become.',
-    p1: 'For more than ten years I have taken brands and products from first idea to market — across fashion, accessories, handbags, jewellery and premium consumer goods, very often side by side with founders, while the brand itself was still being invented.',
-    p2: 'That taught me that a product is never just a product. It is an idea, a perception, a story and a world waiting to be built. And that beauty without a business reason rarely survives its first season.',
-    pull: 'The tools keep changing. The point of view is the job.',
-    p3: 'Today I work across brand intelligence, creative direction and visual experimentation. I use new tools — AI among them — the way I once used fabric swatches and sample rooms: to test, to provoke, to see further before anything is made.',
-    tags: ['Fashion', 'Product', 'Strategy', 'Direction', 'Commerce', 'Experiment', 'Technology', 'Curiosity'],
-    caption: ['Portrait — placeholder', 'Replace in src/data/art.ts'],
-    tag: ['K. Iredy', '10+ yrs · concept → market'],
-    closer: {
-      title: 'Closer',
-      intro: 'Beyond services and case studies — a few things about how I think, and what it is like to work together.',
-      beliefsLabel: 'Things I believe',
-      beliefs: [
-        'Clarity is a form of generosity.',
-        'Beauty needs a reason to stay.',
-        'Curiosity is a discipline, not a mood.',
-        'The best brands feel like a person, not a company.',
+  /** Text for each brand, keyed by slug (see src/data/projects.ts). */
+  projects: {
+    'cleare-maddicen': {
+      category: 'Handbags · Brand building',
+      role: 'Founder & Designer',
+      short: 'A colour-driven handbag brand, taken from concept to a commercial project with international reach.',
+      intro:
+        'A colour-driven handbag brand, developed from a concept into a commercial project with international reach. I built the brand concept, the product, the visual identity and the business around it.',
+      built: [
+        'Brand concept & identity',
+        'Product design & development',
+        'Creative direction',
+        'Product positioning',
+        'Commercial development',
+        'Retail & wholesale relationships',
+        'Collaborations',
+        'Brand communication',
       ],
-      workingLabel: 'Working together',
-      working: [
-        { k: 'Conversation first', v: 'Every project starts with listening — to you, to the product, to what is not being said.' },
-        { k: 'Honest opinions', v: 'I will tell you what I really think, with care and with reasons.' },
-        { k: 'Close, not distant', v: 'You work with me directly, from the first question to the final decision.' },
+      highlights: [
+        'Expanded into several markets across the Americas.',
+        'Presented at a Silicon Valley entrepreneurship event.',
+        'Press: InStyle, Scarlette Magazine, Univisión, Arriba Corazones, El Mural.',
+        'Limited-edition collaboration with leather house Fernando Cuadra.',
+        'Part of the profits went to shelters and to people needing medical support.',
       ],
-      linkedin: 'Find me on LinkedIn',
+      takeaway: 'The whole arc in one brand: idea, product, positioning, market.',
+    },
+    asteria: {
+      category: 'Fine jewellery · Product design',
+      role: 'Founder & Designer',
+      short: 'Made-to-order fine jewellery in gold, silver and gemstones — with a conceptual, sculptural side.',
+      intro:
+        'A jewellery brand exploring design, materials and the contemporary accessory. I developed made-to-order fine jewellery in gold, silver and gemstones, then moved towards more conceptual, sculptural pieces.',
+      built: [
+        'Brand development',
+        'Product design',
+        'Creative direction',
+        'Trend identification',
+        'Material sourcing',
+        'Product development',
+        'Conceptual design',
+        'Brand positioning',
+      ],
+      highlights: [
+        'Read the 2017–2018 choker trend early: a leather and Swarovski crystal choker that gained recognition during that cycle.',
+        'Sculptural pieces in Italian leather, sourced through a partnership with Fernando Cuadra.',
+      ],
+      takeaway: 'Brand development as material research: trend, material, form.',
+    },
+    femedivo: {
+      subtitle: 'Mexican Disc Golf Federation',
+      category: 'Institutional brand · Communication',
+      role: 'Communications Director',
+      short: 'Visual identity and communication strategy for the Mexican Disc Golf Federation.',
+      intro:
+        'Brand thinking applied to a sports institution. I developed the federation’s visual identity and communication strategy, and kept its national and international communications consistent.',
+      built: [
+        'Visual communication',
+        'Institutional branding',
+        'Communication strategy',
+        'Social media',
+        'Campaign development',
+        'National & international communications',
+        'Visual consistency & content direction',
+      ],
+      highlights: [],
+      takeaway: 'The same rigour, applied to an institution and a sport.',
+    },
+    'divyne-and-co': {
+      category: 'Educational ecosystem · Product',
+      role: 'Co-creator — Educational Product & Brand Development',
+      short: 'An educational and personal-transformation ecosystem of journals, workbooks, methods and learning experiences.',
+      intro:
+        'An educational and personal-transformation ecosystem, built through products, content and learning experiences. I co-developed its journals, workbooks, methodologies and workshops.',
+      built: [
+        'Concept development',
+        'Educational product development',
+        'Content development',
+        'Brand development',
+        'Creative direction',
+        'Product architecture',
+        'Learning experience development',
+        'Workshops & educational experiences',
+      ],
+      highlights: [],
+      takeaway: 'Knowledge turned into products, experiences and a brand ecosystem.',
+    },
+    'petite-praline': {
+      category: 'Gourmet product · Brand building',
+      role: 'Co-founder & Brand Director',
+      short: 'A handcrafted premium hazelnut and caramel spread, inspired by French and Greek culinary culture.',
+      intro:
+        'A handcrafted premium hazelnut and caramel spread inspired by French and Greek culinary culture. I co-developed the product and the brand — from packaging and positioning to production and sales.',
+      built: [
+        'Product concept',
+        'Brand development',
+        'Packaging',
+        'Product positioning',
+        'Creative direction',
+        'Production planning',
+        'Quality control',
+        'Sales & retail relationships',
+        'Brand communication',
+      ],
+      highlights: ['Around 50–100 units sold per month in its first year, through direct customers, local markets and retail partners.'],
+      takeaway: 'A small brand where every decision is visible: product, pack, shelf.',
+    },
+  } as Record<string, ProjectText>,
+
+  career: {
+    aside: '2015 — Present',
+    titleA: 'A career in',
+    titleB: 'building brands.',
+    lede: 'Ideas, businesses and brands brought to life.',
+    intro:
+      'Each chapter began as an idea and became a brand: a product on a shelf, an institution with a voice, an ecosystem people learn from. I now apply the same method to people — personal branding is brand building, applied to one individual.',
+    navLabel: 'Career chapters',
+    hint: 'Scroll, or pick a chapter',
+    chapter: 'Chapter',
+    built: 'What I built',
+    highlights: 'Highlights',
+    open: 'View the project',
+    community: {
+      label: 'Community & collaborations',
+      short: 'Community',
+      items: [{ role: 'Brand Ambassador' }],
+    },
+    next: {
+      label: 'Next chapter',
+      short: 'Next',
+      title: 'A brand with your name on it.',
+      text: 'I work with founders, creatives, entrepreneurs and experts who want to build a distinctive brand — for a business or for themselves. Same method: identity, positioning, narrative, visual direction and an ecosystem that holds together.',
+      cta: 'Start a conversation',
     },
   },
 
   contact: {
     titleA: 'What are',
     titleASerif: 'you',
-    titleB: 'imagining',
-    lede: 'Tell me about the idea, the challenge — or the thing you haven’t figured out yet.',
+    titleB: 'building',
+    lede: 'A brand, a product, a creative project — or the brand that is you. Tell me where it is now and where you want it to go.',
+    forLabel: 'Write to me about',
+    topics: ['Brand development', 'Creative direction', 'Brand building', 'Personal branding', 'Creative projects', 'Collaborations'],
+    linkedinNote: 'Message me on LinkedIn',
+    emailNote: 'Write to me directly',
     small: 'Replies within a few working days',
-    card: 'Brief — Form',
-    notice: 'Preview mode — the form isn’t connected to an inbox yet.',
-    fields: { name: 'Name', email: 'Email', company: 'Company or brand', type: 'Project type', budget: 'Budget range', message: 'The project' },
-    selectRange: 'Select a range',
-    messagePlaceholder: 'The idea, the context, the timing…',
-    errors: { name: 'Your name, please.', email: 'A valid email so I can reply.', message: 'A few words about the idea.' },
-    send: 'Send the idea',
-    sending: 'Sending…',
-    error: 'Something went wrong on the way.',
-    errorEmail: 'Send it by email instead →',
-    tryAgain: 'Please try again in a moment.',
-    notConnected: 'This form isn’t sending messages yet, so nothing was sent.',
-    openEmail: 'Open it in your email app →',
-    emailSoon: 'A direct email address will be added here soon.',
-    doneTitle: 'Received.',
-    doneText: 'Thank you — your message is with me. I’ll come back to you personally.',
-    again: 'Send another',
-    subject: 'New project',
-    budgets: ['Under €3k', '€3k – €8k', '€8k – €20k', '€20k +', 'Not sure yet'],
-    projectTypes: {
-      strategy: 'Brand strategy',
-      direction: 'Creative direction',
-      ai: 'AI creative production',
-      campaign: 'Campaign',
-      product: 'Product',
-      other: 'Other',
-    },
   },
 
   footer: {
     index: 'Index',
-    practice: 'Practice',
-    practiceItems: ['Brand intelligence', 'Creative direction', 'AI-assisted creation'],
+    expertise: 'Expertise',
     elsewhere: 'Elsewhere',
-    soon: 'Links coming soon',
-    back: 'Back to index',
+    back: 'Back to the top',
   },
 }
 

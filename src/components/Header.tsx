@@ -9,6 +9,7 @@ import './Header.css'
 /**
  * Editorial masthead: no container, no pill. The whole bar uses
  * `mix-blend-mode: difference`, so it reads on ivory, black and imagery alike.
+ * Three destinations — Work, Career, Contact — numbered like a magazine index.
  */
 export function Header() {
   const { t, lang, openPortal } = useLang()
@@ -22,8 +23,6 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const items = [...nav.map((n) => ({ id: n.id, label: t.nav[n.key] })), { id: 'contact', label: t.nav.contact }]
-
   return (
     <>
       <a className="skip-link" href="#main">
@@ -35,24 +34,24 @@ export function Header() {
           <motion.nav
             id="mobile-menu"
             className="menu"
-            aria-label="Mobile"
+            aria-label={t.nav.primary}
             initial={{ clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' }}
             animate={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' }}
             exit={{ clipPath: 'polygon(0 100%, 100% 100%, 100% 100%, 0 100%)' }}
             transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
           >
             <ul>
-              {items.map((item, i) => (
+              {nav.map((item, i) => (
                 <motion.li
                   key={item.id}
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 + i * 0.05, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  style={{ paddingLeft: `${(i % 4) * 6}vw` }}
+                  transition={{ delay: 0.3 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ paddingLeft: `${i * 6}vw` }}
                 >
-                  <a href={`#${item.id}`} onClick={() => setOpen(false)}>
-                    <span className="mono">{String(i).padStart(2, '0')}</span>
-                    <span className={i % 2 ? 'serif' : ''}>{item.label}</span>
+                  <a href={`#${item.id}`} onClick={() => setOpen(false)} aria-current={active === item.id ? 'true' : undefined}>
+                    <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+                    <span className={i % 2 ? 'serif' : ''}>{t.nav[item.key]}</span>
                   </a>
                 </motion.li>
               ))}
@@ -68,7 +67,11 @@ export function Header() {
                 <b>{t.nav.language}</b>
                 {lang.toUpperCase()} — EN / ES / NL / DE / FR
               </button>
-              <p className="mono">{t.common.location}</p>
+              <p className="mono">
+                {t.common.role}
+                <br />
+                {t.common.location}
+              </p>
             </div>
           </motion.nav>
         )}
@@ -80,7 +83,7 @@ export function Header() {
           <span className="header__mark-name serif">Iredy</span>
         </a>
 
-        <nav className="header__nav" aria-label="Primary">
+        <nav className="header__nav" aria-label={t.nav.primary}>
           <ul>
             {nav.map((item, i) => (
               <li key={item.id}>
@@ -89,7 +92,7 @@ export function Header() {
                   className={active === item.id ? 'is-active' : ''}
                   aria-current={active === item.id ? 'true' : undefined}
                 >
-                  <sup>{String(i).padStart(2, '0')}</sup>
+                  <sup>{String(i + 1).padStart(2, '0')}</sup>
                   {t.nav[item.key]}
                 </a>
               </li>
@@ -102,9 +105,6 @@ export function Header() {
             {lang.toUpperCase()}
             <span aria-hidden="true"> ◇</span>
           </button>
-          <a href="#contact" className={`header__contact ${active === 'contact' ? 'is-active' : ''}`}>
-            {t.nav.contact} <span aria-hidden="true">↗</span>
-          </a>
           <button
             className="header__burger mono"
             aria-expanded={open}

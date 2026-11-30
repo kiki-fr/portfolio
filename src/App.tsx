@@ -6,23 +6,15 @@ import { Portal } from './components/Portal'
 import { Rails } from './components/Rails'
 import { usePointerVars } from './hooks/usePointerVars'
 import { LangProvider } from './i18n'
-import { About } from './sections/About'
+import { Career } from './sections/Career'
 import { Contact } from './sections/Contact'
-import { Direction } from './sections/Direction'
 import { Hero } from './sections/Hero'
-import { Intelligence } from './sections/Intelligence'
 import { Intro } from './sections/Intro'
-import { Journal } from './sections/Journal'
-import { Lab } from './sections/Lab'
-import { Method } from './sections/Method'
-import { Offers } from './sections/Offers'
-import { Pillars } from './sections/Pillars'
-import { Studio } from './sections/Studio'
 import { Work } from './sections/Work'
 
 /**
- * Architecture: ENTRY (language portal) → LOBBY (cover) → CORE (the studio)
- * → EVIDENCE (work) → EXPLORATION (lab) → INTELLECT (journal) → PERSON (about) → CONVERSION (contact)
+ * Architecture: ENTRY (language portal) → COVER (hero) → POINT OF VIEW (intro)
+ * → 01 WORK (visual portfolio) → 02 CAREER (interactive timeline) → 03 CONTACT
  */
 export default function App() {
   usePointerVars()
@@ -36,25 +28,10 @@ export default function App() {
         <Header />
         <Rails />
         <main id="main">
-          {/* LOBBY */}
           <Hero />
           <Intro />
-          {/* CORE — the studio */}
-          <Pillars />
-          <Intelligence />
-          <Direction />
-          <Studio />
-          <Offers />
-          <Method />
-          {/* EVIDENCE */}
           <Work />
-          {/* EXPLORATION */}
-          <Lab />
-          {/* INTELLECT */}
-          <Journal />
-          {/* PERSON */}
-          <About />
-          {/* CONVERSION */}
+          <Career />
           <Contact />
         </main>
         <Footer />

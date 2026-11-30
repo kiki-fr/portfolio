@@ -4,7 +4,9 @@ import { useRef, type ReactNode } from 'react'
 import { ArtSlot } from '../components/ArtSlot'
 import { Fragments } from '../components/Fragments'
 import { heroArt } from '../data/art'
+import { destinations } from '../data/sections'
 import { useT } from '../i18n'
+import { gap } from '../lib/text'
 import './Hero.css'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -32,7 +34,9 @@ export function Hero() {
     </span>
   )
 
-  const letters = t.hero.l3.split('')
+  // The giant line: a solid part and a hollow part ("idea" — drawn as an outline, before it exists).
+  const solid = t.hero.l3 + gap(t.hero.l3)
+  const l3 = solid + t.hero.l3hollow
 
   return (
     <section id="index" ref={ref} className="hero" aria-labelledby="hero-title">
@@ -41,9 +45,9 @@ export function Hero() {
         <span className="hero__c hero__c--tl">
           Nº 001 <i>/</i> {t.common.issue}
         </span>
-        <span className="hero__c hero__c--tr">{t.common.roles.join(' · ')}</span>
+        <span className="hero__c hero__c--tr">{t.common.location}</span>
         <span className="hero__c hero__c--br">
-          {t.hero.index} <i>01—13</i>
+          {t.hero.index} <i>00—{destinations}</i>
         </span>
       </motion.div>
 
@@ -87,14 +91,11 @@ export function Hero() {
             0,
           )}
           {line(<span className="serif">{t.hero.l2}</span>, 'hero__l2', 1)}
-          <motion.span className="hero__l3-wrap" style={{ x: bigX }}>
+          <motion.span className="hero__l3-wrap" style={{ x: bigX, ['--chars' as string]: l3.length }}>
             {line(
-              <span className="glitch" data-text={t.hero.l3}>
-                {letters.map((l, i) => (
-                  <span key={i} className={i >= letters.length - 4 ? 'hero__hollow' : undefined}>
-                    {l}
-                  </span>
-                ))}
+              <span className="glitch" data-text={l3}>
+                {solid}
+                <span className="hero__hollow">{t.hero.l3hollow}</span>
               </span>,
               'hero__l3',
               2,
@@ -116,17 +117,25 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.4 }}
       >
-        <p className="hero__statement">
-          <span className="mono">{t.hero.statement[0]}</span>
-          <span className="serif">{t.hero.statement[1]}</span>
-          <span className="mono">{t.hero.statement[2]}</span>
-        </p>
+        {/* Positioning — the first thing to read after the headline */}
+        <div className="hero__role">
+          <p className="hero__name mono">( Karen Iredy</p>
+          <p className="hero__job serif">{t.common.role}</p>
+          <ul className="hero__expertise" aria-label={t.footer.expertise}>
+            {t.common.expertise.map((x, i) => (
+              <li key={x}>
+                {x}
+                {i === t.common.expertise.length - 1 ? ' )' : ''}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="hero__ctas">
-          <a href="#contact" className="btn btn--ink" data-cursor={t.cursor.talk}>
-            {t.hero.cta} <ArrowUpRight aria-hidden="true" />
+          <a href="#work" className="btn btn--ink" data-cursor={t.cursor.open}>
+            {t.hero.ctaWork} <ArrowUpRight aria-hidden="true" />
           </a>
-          <a href="#intelligence" className="hero__link">
-            {t.hero.link}
+          <a href="#career" className="hero__link">
+            {t.hero.ctaCareer}
           </a>
         </div>
       </motion.div>

@@ -48,7 +48,7 @@ export function Portal() {
         >
           <div className="portal__top mono">
             <span>Karen Iredy</span>
-            <span>Nº 001 — Vol. 01</span>
+            <span>Nº 001 — Vol. 02</span>
           </div>
 
           <div className="portal__mark" aria-hidden="true">
@@ -101,7 +101,7 @@ export function Portal() {
             ))}
           </ul>
 
-          <p className="portal__foot mono">Creative Direction for Brands — Europe / International</p>
+          <p className="portal__foot mono">Brand &amp; Creative Project Lead — Europe / International</p>
         </motion.div>
       )}
     </AnimatePresence>
