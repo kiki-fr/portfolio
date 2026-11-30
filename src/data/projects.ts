@@ -1,95 +1,116 @@
 import type { Art } from './art'
 
 /**
- * PORTFOLIO — structure only. Titles and texts live in i18n `work.projects[slug]`
- * (one entry per language). Missing context/challenge/solution fall back to the
- * writing guide in i18n `work.guide`.
+ * BRANDS — one source of truth for WORK (visual portfolio) and CAREER (timeline).
+ * Structure lives here; every text (role, descriptions, lists) lives in
+ * i18n `projects[slug]`, one entry per language.
  *
- * Every entry below is a PLACEHOLDER (status: 'placeholder'): not a real project,
- * client or result. Set status to 'client' (real client work) or 'concept'
- * (self-initiated, labelled as such). Only add `result` text when it is real and verified.
+ * Facts only: periods, roles and highlights come from Karen's documented
+ * experience. Never add a metric, award or press mention that isn't verified.
+ *
+ * IMAGES: every brand currently uses an abstract, art-directed cover (no
+ * `src`). To show real photography, drop files in /public/images/work/<slug>/
+ * and set `src` on `cover` (and add `gallery` items). See README §3.
  */
 
-export const categoryKeys = ['strategy', 'direction', 'product', 'campaign', 'ai', 'story'] as const
-export type Category = (typeof categoryKeys)[number]
-export type ProjectStatus = 'client' | 'concept' | 'placeholder'
-
-export interface Project {
-  slug: string
-  category: Category
-  year: string
-  status: ProjectStatus
-  hero: Art
-  gallery: Art[]
+export interface YearMonth {
+  y: number
+  /** 1–12. Shown as a short month name when present. */
+  m?: number
 }
 
-export const projects: Project[] = [
+export interface Brand {
+  slug: string
+  name: string
+  /** Chapter number in CAREER (chronological). */
+  chapter: string
+  start: YearMonth
+  /** null = ongoing */
+  end: YearMonth | null
+  cover: Art
+  /** Extra images for the project view. Leave empty until real images exist. */
+  gallery: Art[]
+  /** Footprint in the WORK composition. */
+  tile: 'xl' | 'tall' | 'sq' | 'sm' | 'wide'
+  /** How the CAREER chapter is composed. */
+  layout: 'left' | 'right' | 'wide'
+}
+
+/** CAREER order — chronological, as numbered by Karen. */
+export const brands: Brand[] = [
   {
-    slug: 'silver-hour',
-    category: 'strategy',
-    year: '—',
-    status: 'placeholder',
-    hero: { variant: 'chrome', alt: 'Placeholder — brand strategy project hero' },
-    gallery: [
-      { variant: 'mono', glyph: 'S', alt: 'Placeholder gallery image' },
-      { variant: 'holo', alt: 'Placeholder gallery image' },
-    ],
+    slug: 'cleare-maddicen',
+    name: 'Cleare Maddicen',
+    chapter: '01',
+    start: { y: 2015 },
+    end: { y: 2017 },
+    cover: { variant: 'holo', alt: 'Cleare Maddicen — abstract iridescent cover' },
+    gallery: [],
+    tile: 'xl',
+    layout: 'left',
   },
   {
-    slug: 'the-quiet-signal',
-    category: 'direction',
-    year: '—',
-    status: 'placeholder',
-    hero: { variant: 'mono', glyph: 'Q', alt: 'Placeholder — creative direction project hero' },
-    gallery: [
-      { variant: 'shard', alt: 'Placeholder gallery image' },
-      { variant: 'eye', alt: 'Placeholder gallery image' },
-      { variant: 'ink', alt: 'Placeholder gallery image' },
-    ],
+    slug: 'asteria',
+    name: 'Asteria',
+    chapter: '02',
+    start: { y: 2016 },
+    end: { y: 2018 },
+    cover: { variant: 'shard', alt: 'Asteria — abstract cover of faceted, crystal-like shards' },
+    gallery: [],
+    tile: 'tall',
+    layout: 'right',
   },
   {
-    slug: 'object-no-7',
-    category: 'product',
-    year: '—',
-    status: 'placeholder',
-    hero: { variant: 'tiles', alt: 'Placeholder — product project hero' },
-    gallery: [
-      { variant: 'chrome', alt: 'Placeholder gallery image' },
-      { variant: 'mono', glyph: '7', alt: 'Placeholder gallery image' },
-    ],
+    slug: 'femedivo',
+    name: 'FEMEDIVO',
+    chapter: '03',
+    start: { y: 2021 },
+    end: { y: 2023 },
+    cover: { variant: 'eye', alt: 'FEMEDIVO — abstract cover, a disc in motion' },
+    gallery: [],
+    tile: 'wide',
+    layout: 'wide',
   },
   {
-    slug: 'mirror-protocol',
-    category: 'campaign',
-    year: '—',
-    status: 'placeholder',
-    hero: { variant: 'shard', alt: 'Placeholder — campaign project hero' },
-    gallery: [
-      { variant: 'holo', alt: 'Placeholder gallery image' },
-      { variant: 'eye', alt: 'Placeholder gallery image' },
-    ],
+    slug: 'divyne-and-co',
+    name: 'Divyne & Co.',
+    chapter: '04',
+    start: { y: 2021, m: 5 },
+    end: null,
+    cover: { variant: 'mono', glyph: '&', alt: 'Divyne & Co. — typographic cover, an ampersand' },
+    gallery: [],
+    tile: 'sq',
+    layout: 'left',
   },
   {
-    slug: 'liquid-archive',
-    category: 'ai',
-    year: '—',
-    status: 'placeholder',
-    hero: { variant: 'holo', alt: 'Placeholder — AI experiment hero' },
-    gallery: [
-      { variant: 'chrome', alt: 'Placeholder gallery image' },
-      { variant: 'tiles', alt: 'Placeholder gallery image' },
-      { variant: 'shard', alt: 'Placeholder gallery image' },
-    ],
-  },
-  {
-    slug: 'soft-machine',
-    category: 'story',
-    year: '—',
-    status: 'placeholder',
-    hero: { variant: 'eye', alt: 'Placeholder — visual storytelling hero' },
-    gallery: [
-      { variant: 'ink', alt: 'Placeholder gallery image' },
-      { variant: 'mono', glyph: 'M', alt: 'Placeholder gallery image' },
-    ],
+    slug: 'petite-praline',
+    name: 'Petite Praline',
+    chapter: '05',
+    start: { y: 2025, m: 12 },
+    end: null,
+    cover: { variant: 'chrome', alt: 'Petite Praline — abstract cover, a liquid caramel-like form' },
+    gallery: [],
+    tile: 'sm',
+    layout: 'right',
   },
 ]
+
+/** WORK order — curated, not chronological. */
+export const workOrder = ['cleare-maddicen', 'asteria', 'divyne-and-co', 'petite-praline', 'femedivo'] as const
+
+export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug)
+
+/** "2015 — 2017", "May 2021 — Present" in the visitor's language. */
+export function formatPeriod(b: Pick<Brand, 'start' | 'end'>, lang: string, present: string) {
+  const fmt = ({ y, m }: YearMonth) =>
+    m ? new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric' }).format(new Date(y, m - 1, 1)) : String(y)
+  return `${fmt(b.start)} — ${b.end ? fmt(b.end) : present}`
+}
+
+/** Compact years for the timeline index: "2015–17", or "2021 →" while ongoing. */
+export function shortYears(b: Pick<Brand, 'start' | 'end'>) {
+  return b.end ? `${b.start.y}–${String(b.end.y).slice(2)}` : `${b.start.y} →`
+}
+
+/** Secondary CAREER entries (Community & collaborations). Text in i18n `career.community.items`. */
+export const community = [{ slug: 'latinasxeuropa', name: 'LatinasXEuropa', start: { y: 2026, m: 1 }, end: null }] as const

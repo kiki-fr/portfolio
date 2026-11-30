@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { sectionIds, sections } from '../data/sections'
+import { destinations, sectionIds, sections } from '../data/sections'
 import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useT } from '../i18n'
@@ -23,7 +23,7 @@ export function Rails() {
       <div className="rail rail--left" aria-hidden="true">
         <span>{site.wordmark}</span>
         <span className="rail__line" />
-        <span>{t.common.positioning}</span>
+        <span>{t.common.role}</span>
         <span className="rail__line" />
         <span>{t.common.issue}</span>
       </div>
@@ -36,7 +36,7 @@ export function Rails() {
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.35 }}
           >
-            {String(index + 1).padStart(2, '0')} / {String(sections.length).padStart(2, '0')} — {t.sections[current.id]}
+            {current.num} / {destinations} — {t.sections[current.id]}
           </motion.span>
         </AnimatePresence>
       </div>

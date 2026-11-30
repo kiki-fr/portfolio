@@ -11,11 +11,11 @@
   gap: var(--s-5);
 }
 .footer__k {
-  opacity: 0.5;
+  opacity: 0.6;
   margin-bottom: 1rem;
 }
 .footer__grid li {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.9;
 }
 .footer__grid a {
@@ -25,7 +25,8 @@
 .footer__grid a:hover {
   background-size: 100% 1px;
 }
-.footer__muted {
+.footer__num {
+  margin-right: 0.6rem;
   opacity: 0.5;
 }
 .footer__top {
@@ -64,7 +65,7 @@
   gap: 0.5rem 2rem;
   padding-block: 1.25rem;
   border-top: 1px solid rgba(244, 241, 234, 0.2);
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 @media (max-width: 760px) {
